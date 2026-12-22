@@ -1571,3 +1571,64 @@ rule salsa20 {
 	condition:
 		$c0
 }
+
+
+rule curve25519 {
+	meta:
+		author = "prabhakar"
+		description = "curve25519"
+		date = "2026-12"
+	strings:
+		$a24_le = {41 DB 01 00}
+		$a24_be = {00 01 DB 41}
+
+		$curve_a_le = {06 6D 07 00}
+		$curve_a_be = {00 07 6D 06}
+
+		$base = {09}
+	condition:
+		2 of them
+}
+
+rule RSA_public_key {
+	meta:
+		author = "prabhakar"
+		decription = "RSA Public Key Constant"
+		date = "2026-12"
+	strings:
+		$pub_le = {10 00 01 00}
+		$pub_be = {00 01 00 10}
+
+
+	condition:
+		any of them
+}
+
+rule RSA_key_header {
+	meta:
+		author = "prabhakar"
+		decription = "RSA Key Header"
+		date = "2026-12"
+	strings:
+
+		$rsa_public_header = "-----BEGIN RSA PUBLIC KEY-----"
+		$rsa_private_header = "-----BEGIN RSA PRIVATE KEY-----"
+
+
+	condition:
+		any of them
+}
+
+
+rule RSA_oid {
+	meta:
+		author = "prabhakar"
+		decription = "RSA OID"
+		date = "2026-12"
+	strings:
+
+		$rsa_public_header = { 2A 86 48 86 F7 01 01 01 }
+
+	condition:
+		any of them
+}
